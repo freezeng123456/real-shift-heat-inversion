@@ -1,0 +1,23 @@
+[
+ {
+  "precision": 219,
+  "final_rate_exponent": 158,
+  "excess_bits": 80,
+  "requested": 0.009613501543984897,
+  "radius_lo": "0.00961350154398489801402069987445482044"
+ },
+ {
+  "precision": 227,
+  "final_rate_exponent": 103,
+  "excess_bits": 80,
+  "requested": 0.0004684765462476721,
+  "radius_lo": "0.000468476546247672145256415715618019006"
+ },
+ {
+  "precision": 234,
+  "final_rate_exponent": 105,
+  "excess_bits": 80,
+  "requested": 3.2693548597741426e-05,
+  "radius_lo": "0.0000326935485977414335123111028957096038"
+ }
+]

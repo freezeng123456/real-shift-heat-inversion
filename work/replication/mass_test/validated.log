@@ -1,0 +1,37 @@
+0_classical 4 cap 11 risk 0.06112251947 LB 0.009613501544 gap 5.357987 price 0.02775
+start design+coldcert, warm wall/cpu,cert wall/cpu,pred us wall/cpu, MiB rss + KiB py 0.1837 0.4482 0.0983 0.0623 0.0223 14.9427 5.4425 62.25 22.3691
+errors 0.008533 0.004214 0.01147 0.01317 dot 4.44e-16 shifts 0.6931 2.773
+
+0_independent 9 cap 11 risk 0.009635124529 LB 0.009613501544 gap 0.002249231 price 0.005428274
+start design+coldcert, warm wall/cpu,cert wall/cpu,pred us wall/cpu, MiB rss + KiB py 0.393 0.381 0.1679 0.0572 0.0547 5.2807 5.218 80.6562 5352.3252
+errors 0.002511 0.001646 0.001684 8.097e-05 dot 8.38e-17 shifts 0.006045 3.459e+04
+{'lp_solves': 7, 'lp_iterations': 1294, 'lp_failures': 0, 'newton_attempts': 4, 'newton_iterations': 29, 'candidates': 8, 'design_readings': 0, 'readings': 9}
+0_product 9 cap 11 risk 0.009637526147 LB 0.009613501544 gap 0.002499048 price 0.005375555
+start design+coldcert, warm wall/cpu,cert wall/cpu,pred us wall/cpu, MiB rss + KiB py 0.3513 0.6517 0.2327 0.0464 0.0429 10.7653 8.817 66.6719 516.3154
+errors 0.003939 0.001685 0.002311 8.239e-05 dot 1.15e-16 shifts 0.007421 5.369e+07
+{'starts': 1, 'coarse_steps': 41, 'success': True, 'sqp_steps': 62, 'optimizer_evals': 62, 'gradient_evals': 62, 'shift_roots': 11, 'grid_search': 1, 'lp_attempts': 6, 'simplex_iterations': 526}
+1_classical 6 cap 23 risk 0.008565229857 LB 0.0004684765462 gap 17.28316 price 0.001707
+start design+coldcert, warm wall/cpu,cert wall/cpu,pred us wall/cpu, MiB rss + KiB py 10.5852 3.2176 0.1331 0.174 0.0233 8.2496 5.2805 62.3594 24.8672
+errors 0.0008329 0.002636 0.0008289 2.324e-05 dot 6.61e-15 shifts 0.6931 4.159
+
+1_independent 22 cap 23 risk 0.0004684888086 LB 0.0004684765462 gap 2.617499e-05 price 0.0002515235
+start design+coldcert, warm wall/cpu,cert wall/cpu,pred us wall/cpu, MiB rss + KiB py 4.3337 1.8458 0.8354 0.2072 0.1781 26.555 19.5865 81.4531 5352.3252
+errors 8.366e-05 8.904e-05 0.0001348 0.0001369 dot 2.26e-15 shifts 7.708e-05 1.704e+06
+{'lp_solves': 9, 'lp_iterations': 4721, 'lp_failures': 0, 'newton_attempts': 6, 'newton_iterations': 86, 'candidates': 8, 'design_readings': 0, 'readings': 22}
+1_product 22 cap 23 risk 0.0004684938368 LB 0.0004684765462 gap 3.690814e-05 price 0.0002516308
+start design+coldcert, warm wall/cpu,cert wall/cpu,pred us wall/cpu, MiB rss + KiB py 0.5496 0.4117 0.4055 0.1126 0.1077 232.9505 21.049 73.9375 1564.7939
+errors 1.085e-07 8.904e-05 0.000101 0.0001369 dot 1.59e-15 shifts 0.0001 1.002e+06
+{'starts': 1, 'coarse_steps': 41, 'success': False, 'sqp_steps': 100, 'optimizer_evals': 100, 'gradient_evals': 100, 'shift_roots': 23, 'grid_search': 1, 'lp_attempts': 7, 'simplex_iterations': 2213}
+2_classical 8 cap 35 risk 0.002240148211 LB 3.26935486e-05 gap 67.51958 price 0.0001953933
+start design+coldcert, warm wall/cpu,cert wall/cpu,pred us wall/cpu, MiB rss + KiB py 0.2346 0.1071 0.0601 0.0062 0.0059 5.3184 4.961 62.2812 24.8672
+errors 0.0001356 0.0006531 5.865e-05 0.0002201 dot 2.75e-13 shifts 0.6931 5.545
+
+2_independent 35 cap 35 risk 3.269446052e-05 LB 3.26935486e-05 gap 2.789301e-05 price 1.72244e-05
+start design+coldcert, warm wall/cpu,cert wall/cpu,pred us wall/cpu, MiB rss + KiB py 2.4438 3.7098 1.5007 0.4457 0.2542 29.0441 23.253 82.8906 5352.3252
+errors 1.397e-05 4.763e-06 1.897e-06 4.109e-06 dot 1.92e-14 shifts 5.712e-05 1.632e+06
+{'lp_solves': 6, 'lp_iterations': 6945, 'lp_failures': 0, 'newton_attempts': 2, 'newton_iterations': 9, 'candidates': 1, 'design_readings': 0, 'readings': 35}
+2_product 35 cap 35 risk 3.269874637e-05 LB 3.26935486e-05 gap 0.0001589847 price 1.707886e-05
+start design+coldcert, warm wall/cpu,cert wall/cpu,pred us wall/cpu, MiB rss + KiB py 8.6258 8.1558 1.2957 1.6395 0.3729 37.4731 28.3225 75.7344 2216.8682
+errors 1.406e-05 4.72e-06 1.711e-06 4.259e-06 dot 6.86e-15 shifts 1.863e-05 3.623e+06
+{'starts': 1, 'coarse_steps': 41, 'success': False, 'sqp_steps': 100, 'optimizer_evals': 103, 'gradient_evals': 100, 'shift_roots': 35, 'grid_search': 1, 'lp_attempts': 5, 'simplex_iterations': 3104}
+imports 1.29277375 20.387973292

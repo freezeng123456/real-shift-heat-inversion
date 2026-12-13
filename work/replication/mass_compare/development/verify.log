@@ -1,0 +1,7 @@
+0.001 11  8 0.0113351592778 0.004919 0.16 0.17 7abc9884bdb4830a {'lp_solves': 5, 'lp_iterations': 905, 'lp_failures': 0, 'newton_attempts': 2, 'newton_iterations': 6, 'candidates': 6, 'design_readings': 0, 'readings': 8}
+determinism check passed
+1e-05 20 19 0.000896088211252 0.0004117 0.45 0.45 3d99231583d504b2 {'lp_solves': 9, 'lp_iterations': 3562, 'lp_failures': 0, 'newton_attempts': 6, 'newton_iterations': 72, 'candidates': 6, 'design_readings': 0, 'readings': 19}
+1e-06 25 24 0.000260152032579 0.0001212 1.11 1.04 7d70ea6f0a8b7ff1 {'lp_solves': 14, 'lp_iterations': 7703, 'lp_failures': 0, 'newton_attempts': 8, 'newton_iterations': 94, 'candidates': 8, 'design_readings': 0, 'readings': 24}
+1e-07 31 30 7.64883027608e-05 3.6e-05 1.53 1.48 e30dc2c3cb4d1b84 {'lp_solves': 14, 'lp_iterations': 10994, 'lp_failures': 0, 'newton_attempts': 9, 'newton_iterations': 118, 'candidates': 8, 'design_readings': 0, 'readings': 30}
+1e-08 37 37 2.27003069609e-05 1.075e-05 3.13 3.08 591254472371be4c {'lp_solves': 26, 'lp_iterations': 22685, 'lp_failures': 0, 'newton_attempts': 8, 'newton_iterations': 36, 'candidates': 22, 'design_readings': 0, 'readings': 37}
+determinism check passed

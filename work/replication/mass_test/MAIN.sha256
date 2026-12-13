@@ -1,0 +1,8 @@
+65bb955c6a92f12b500bdee74cbdf51db1a105544ab71a0c143031cade8706d2  ../mass_rule/design.py
+407a31d5ec81bafd8376e7a700e76fd00470f0a62d511ff7b2bef16f10b45f4e  ../mass_rule/game.py
+bb0b347b5ff33d196fa1050d96d043ac4f1cdf5196c0e9a48e8f6d0eaf7f1f46  ../mass_rule/fit.py
+b79c2865c0acb479329dbb80edc3b53813669bc33f024de8a2731d99a024afb3  ../mass_rule/verify.py
+98778d8e89ad25e315ff35bf4aae54b9bbeb95fd2bc87ae962e40080fce79025  ../mass_rule/witness.py
+7405d202f9d0b371bf8fc968ef5a67afcca1ba69b034cec3b7b26bdd6dc4d6a2  ../mass_cert/cert.py
+0b154a8cac49546226c59ffa3599ef047c48928bebb6786d241d14d82a2fd962  ../mass_unseen/cases.py
+b7104a5fe165f44220a89e126498e93484aa1ed193c69de39322f87f5e78002f  LOCK.md

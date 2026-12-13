@@ -1,0 +1,615 @@
+[
+  {
+    "id": "1_product",
+    "d": 3e-06,
+    "method": "product",
+    "cap": 23,
+    "reads": 22,
+    "price": 0.0002516307597445954,
+    "upper": 0.0004684938368474933,
+    "lower_rule": 0.00046849381781170497,
+    "max_shift": 1001523.5415268623,
+    "min_shift": 0.00010000934219701024,
+    "checked": true,
+    "same": true,
+    "first": {
+      "wall": 0.456626875,
+      "cpu": 0.4419890000000002
+    },
+    "first_cert": {
+      "wall": 0.0930204579999998,
+      "cpu": 0.09284200000000009
+    },
+    "imports": {
+      "stage": "imports",
+      "wall": 1.914397875,
+      "cpu": 1.7956809999999999,
+      "rss": 63504384
+    },
+    "memory": {
+      "stage": "memory",
+      "python_peak": 1602349,
+      "rss": 77414400
+    },
+    "counts": {
+      "starts": 1,
+      "coarse_steps": 41,
+      "success": false,
+      "sqp_steps": 100,
+      "optimizer_evals": 100,
+      "gradient_evals": 100,
+      "shift_roots": 23,
+      "grid_search": 1,
+      "lp_attempts": 7,
+      "simplex_iterations": 2213
+    },
+    "rss": 77529088,
+    "setup": {
+      "design": {
+        "cpu": 0.40550700000000006,
+        "wall": 0.41168941699999984
+      },
+      "check": {
+        "cpu": 0.10768999999999984,
+        "wall": 0.11261504199999983
+      }
+    },
+    "errors": {
+      "pools": 1.0853912222389844e-07,
+      "layers": 8.904180979743767e-05,
+      "glass": 0.00010100996387734333,
+      "interlaced": 0.00013687433729940565
+    },
+    "dot": 1.5861803570225828e-15,
+    "prediction": {
+      "wall": 0.00023295054199999932,
+      "cpu": 2.1048999999999652e-05
+    },
+    "lower": 0.0004684765462476721,
+    "elapsed": 33.816062875
+  },
+  {
+    "id": "1_classical",
+    "d": 3e-06,
+    "method": "classical",
+    "cap": 23,
+    "reads": 6,
+    "price": 0.0017070000000000002,
+    "upper": 0.008565229857459406,
+    "lower_rule": 0.008565229815483567,
+    "max_shift": 4.1588830833596715,
+    "min_shift": 0.6931471805599453,
+    "checked": true,
+    "same": true,
+    "first": {
+      "wall": 10.479137834,
+      "cpu": 0.19359499999999996
+    },
+    "first_cert": {
+      "wall": 0.10608166699999799,
+      "cpu": 0.007773000000000252
+    },
+    "imports": {
+      "stage": "imports",
+      "wall": 19.361392209,
+      "cpu": 1.4486020000000002,
+      "rss": 38764544
+    },
+    "memory": {
+      "stage": "memory",
+      "python_peak": 25464,
+      "rss": 39976960
+    },
+    "counts": {
+      "screened": 7,
+      "screen": [
+        0.17997582561849962,
+        0.033483519465423515,
+        0.008565229857459406,
+        0.03135375487772284,
+        0.5357701239497472,
+        10.16698829514504,
+        198.46977674646
+      ]
+    },
+    "rss": 65388544,
+    "setup": {
+      "design": {
+        "cpu": 0.13314699999999968,
+        "wall": 3.217637124999996
+      },
+      "check": {
+        "cpu": 0.02328299999999972,
+        "wall": 0.17396999999999707
+      }
+    },
+    "errors": {
+      "pools": 0.0008329350208310029,
+      "layers": 0.002636307954664021,
+      "glass": 0.0008288622221447749,
+      "interlaced": 2.323898065057943e-05
+    },
+    "dot": 6.6058269965196814e-15,
+    "prediction": {
+      "wall": 8.249624500002995e-06,
+      "cpu": 5.280500000000022e-06
+    },
+    "lower": null,
+    "elapsed": 106.51025358399998
+  },
+  {
+    "id": "0_product",
+    "d": 0.00075,
+    "method": "product",
+    "cap": 11,
+    "reads": 9,
+    "price": 0.005375554944316159,
+    "upper": 0.009637526146974345,
+    "lower_rule": 0.009637526111602148,
+    "max_shift": 53685322.73151441,
+    "min_shift": 0.007421442446076878,
+    "checked": true,
+    "same": true,
+    "first": {
+      "wall": 0.21789791600000008,
+      "cpu": 0.19142500000000018
+    },
+    "first_cert": {
+      "wall": 0.13342458400000012,
+      "cpu": 0.07909099999999958
+    },
+    "imports": {
+      "stage": "imports",
+      "wall": 15.185223833,
+      "cpu": 2.964799,
+      "rss": 63586304
+    },
+    "memory": {
+      "stage": "memory",
+      "python_peak": 528707,
+      "rss": 69713920
+    },
+    "counts": {
+      "starts": 1,
+      "coarse_steps": 41,
+      "success": true,
+      "sqp_steps": 62,
+      "optimizer_evals": 62,
+      "gradient_evals": 62,
+      "shift_roots": 11,
+      "grid_search": 1,
+      "lp_attempts": 6,
+      "simplex_iterations": 526
+    },
+    "rss": 69910528,
+    "setup": {
+      "design": {
+        "cpu": 0.23265199999999986,
+        "wall": 0.6517286250000005
+      },
+      "check": {
+        "cpu": 0.04286799999999946,
+        "wall": 0.04637524999999698
+      }
+    },
+    "errors": {
+      "pools": 0.003938778004254799,
+      "layers": 0.0016852757709646022,
+      "glass": 0.00231119189436936,
+      "interlaced": 8.23918754164191e-05
+    },
+    "dot": 1.1535322935740017e-16,
+    "prediction": {
+      "wall": 1.0765312500000235e-05,
+      "cpu": 8.817000000000519e-06
+    },
+    "lower": 0.009613501543984897,
+    "elapsed": 23.26358558299998
+  },
+  {
+    "id": "1_independent",
+    "d": 3e-06,
+    "method": "independent",
+    "cap": 23,
+    "reads": 22,
+    "price": 0.0002515234669108407,
+    "upper": 0.00046848880861841846,
+    "lower_rule": 0.0004684887586713789,
+    "max_shift": 1704422.7761941333,
+    "min_shift": 7.707831899329122e-05,
+    "checked": true,
+    "same": true,
+    "first": {
+      "wall": 4.149159542,
+      "cpu": 0.942196
+    },
+    "first_cert": {
+      "wall": 0.18456141700000117,
+      "cpu": 0.15492499999999998
+    },
+    "imports": {
+      "stage": "imports",
+      "wall": 5.540239541,
+      "cpu": 2.382381,
+      "rss": 63537152
+    },
+    "memory": {
+      "stage": "memory",
+      "python_peak": 5480781,
+      "rss": 85000192
+    },
+    "counts": {
+      "lp_solves": 9,
+      "lp_iterations": 4721,
+      "lp_failures": 0,
+      "newton_attempts": 6,
+      "newton_iterations": 86,
+      "candidates": 8,
+      "design_readings": 0,
+      "readings": 22
+    },
+    "rss": 85409792,
+    "setup": {
+      "design": {
+        "cpu": 0.835429,
+        "wall": 1.8457779999999993
+      },
+      "check": {
+        "cpu": 0.17809400000000064,
+        "wall": 0.2072346670000016
+      }
+    },
+    "errors": {
+      "pools": 8.365927400568955e-05,
+      "layers": 8.904321280621881e-05,
+      "glass": 0.00013480862501224456,
+      "interlaced": 0.00013687275521984032
+    },
+    "dot": 2.257191426331465e-15,
+    "prediction": {
+      "wall": 2.655497950000196e-05,
+      "cpu": 1.9586499999999952e-05
+    },
+    "lower": null,
+    "elapsed": 44.445991125000006
+  },
+  {
+    "id": "2_independent",
+    "d": 2e-08,
+    "method": "independent",
+    "cap": 35,
+    "reads": 35,
+    "price": 1.7224397552108278e-05,
+    "upper": 3.269446051915183e-05,
+    "lower_rule": 3.269441258360912e-05,
+    "max_shift": 1632274.8188301334,
+    "min_shift": 5.7121833407770595e-05,
+    "checked": true,
+    "same": true,
+    "first": {
+      "wall": 1.982488333000001,
+      "cpu": 1.3498299999999999
+    },
+    "first_cert": {
+      "wall": 0.46126191599999977,
+      "cpu": 0.2841339999999999
+    },
+    "imports": {
+      "stage": "imports",
+      "wall": 10.610119042000001,
+      "cpu": 2.710493,
+      "rss": 63619072
+    },
+    "memory": {
+      "stage": "memory",
+      "python_peak": 5480781,
+      "rss": 86523904
+    },
+    "counts": {
+      "lp_solves": 6,
+      "lp_iterations": 6945,
+      "lp_failures": 0,
+      "newton_attempts": 2,
+      "newton_iterations": 9,
+      "candidates": 1,
+      "design_readings": 0,
+      "readings": 35
+    },
+    "rss": 86917120,
+    "setup": {
+      "design": {
+        "cpu": 1.5007419999999998,
+        "wall": 3.709835250000001
+      },
+      "check": {
+        "cpu": 0.25422100000000025,
+        "wall": 0.4457125839999989
+      }
+    },
+    "errors": {
+      "pools": 1.3972294187016201e-05,
+      "layers": 4.762745732185107e-06,
+      "glass": 1.8972954628477346e-06,
+      "interlaced": 4.108716803995783e-06
+    },
+    "dot": 1.918556114006923e-14,
+    "prediction": {
+      "wall": 2.9044104500002278e-05,
+      "cpu": 2.3253000000000412e-05
+    },
+    "lower": null,
+    "elapsed": 55.06635233299997
+  },
+  {
+    "id": "2_product",
+    "d": 2e-08,
+    "method": "product",
+    "cap": 35,
+    "reads": 35,
+    "price": 1.707885978106051e-05,
+    "upper": 3.269874637066966e-05,
+    "lower_rule": 3.2698696841049976e-05,
+    "max_shift": 3622719.4018070106,
+    "min_shift": 1.8632198701686676e-05,
+    "checked": true,
+    "same": true,
+    "first": {
+      "wall": 8.414603708000001,
+      "cpu": 1.0219939999999998
+    },
+    "first_cert": {
+      "wall": 0.21123974999999717,
+      "cpu": 0.1968049999999999
+    },
+    "imports": {
+      "stage": "imports",
+      "wall": 9.956044042,
+      "cpu": 2.489566,
+      "rss": 63651840
+    },
+    "memory": {
+      "stage": "memory",
+      "python_peak": 2270073,
+      "rss": 79282176
+    },
+    "counts": {
+      "starts": 1,
+      "coarse_steps": 41,
+      "success": false,
+      "sqp_steps": 100,
+      "optimizer_evals": 103,
+      "gradient_evals": 100,
+      "shift_roots": 35,
+      "grid_search": 1,
+      "lp_attempts": 5,
+      "simplex_iterations": 3104
+    },
+    "rss": 79413248,
+    "setup": {
+      "design": {
+        "cpu": 1.2957129999999992,
+        "wall": 8.155775417000001
+      },
+      "check": {
+        "cpu": 0.37287900000000107,
+        "wall": 1.6395213330000047
+      }
+    },
+    "errors": {
+      "pools": 1.4062423308830524e-05,
+      "layers": 4.7200833973895155e-06,
+      "glass": 1.7108214507369092e-06,
+      "interlaced": 4.2591075105155635e-06
+    },
+    "dot": 6.857343897943848e-15,
+    "prediction": {
+      "wall": 3.7473125000005327e-05,
+      "cpu": 2.8322500000000693e-05
+    },
+    "lower": 3.2693548597741426e-05,
+    "elapsed": 96.25926070899999
+  },
+  {
+    "id": "0_classical",
+    "d": 0.00075,
+    "method": "classical",
+    "cap": 11,
+    "reads": 4,
+    "price": 0.027750000000000004,
+    "upper": 0.06112251946542352,
+    "lower_rule": 0.06112251943494829,
+    "max_shift": 2.772588722239781,
+    "min_shift": 0.6931471805599453,
+    "checked": true,
+    "same": true,
+    "first": {
+      "wall": 0.08176712499999894,
+      "cpu": 0.07339400000000018
+    },
+    "first_cert": {
+      "wall": 0.10189691699999948,
+      "cpu": 0.04028199999999993
+    },
+    "imports": {
+      "stage": "imports",
+      "wall": 9.425650958,
+      "cpu": 1.42161,
+      "rss": 38682624
+    },
+    "memory": {
+      "stage": "memory",
+      "python_peak": 22906,
+      "rss": 39796736
+    },
+    "counts": {
+      "screened": 5,
+      "screen": [
+        0.1822168256184996,
+        0.06112251946542352,
+        0.43360822985745945,
+        7.329294754877724,
+        133.80891162394977
+      ]
+    },
+    "rss": 65273856,
+    "setup": {
+      "design": {
+        "cpu": 0.09828999999999999,
+        "wall": 0.4482398330000006
+      },
+      "check": {
+        "cpu": 0.022339999999999804,
+        "wall": 0.06227516699999924
+      }
+    },
+    "errors": {
+      "pools": 0.008533025954015444,
+      "layers": 0.00421436055998317,
+      "glass": 0.01147458719261381,
+      "interlaced": 0.013168460115643417
+    },
+    "dot": 4.440892098500626e-16,
+    "prediction": {
+      "wall": 1.494272949999953e-05,
+      "cpu": 5.442500000000017e-06
+    },
+    "lower": null,
+    "elapsed": 44.05826725000003
+  },
+  {
+    "id": "0_independent",
+    "d": 0.00075,
+    "method": "independent",
+    "cap": 11,
+    "reads": 9,
+    "price": 0.005428274424050233,
+    "upper": 0.009635124528902405,
+    "lower_rule": 0.009635124484540868,
+    "max_shift": 34588.56393610157,
+    "min_shift": 0.006045057227062905,
+    "checked": true,
+    "same": true,
+    "first": {
+      "wall": 0.32618300000000033,
+      "cpu": 0.2609269999999997
+    },
+    "first_cert": {
+      "wall": 0.06680995800000034,
+      "cpu": 0.064778
+    },
+    "imports": {
+      "stage": "imports",
+      "wall": 20.387973292,
+      "cpu": 2.506485,
+      "rss": 63635456
+    },
+    "memory": {
+      "stage": "memory",
+      "python_peak": 5480781,
+      "rss": 84148224
+    },
+    "counts": {
+      "lp_solves": 7,
+      "lp_iterations": 1294,
+      "lp_failures": 0,
+      "newton_attempts": 4,
+      "newton_iterations": 29,
+      "candidates": 8,
+      "design_readings": 0,
+      "readings": 9
+    },
+    "rss": 84574208,
+    "setup": {
+      "design": {
+        "cpu": 0.16789900000000024,
+        "wall": 0.38102212499999766
+      },
+      "check": {
+        "cpu": 0.05468099999999998,
+        "wall": 0.057151334000000276
+      }
+    },
+    "errors": {
+      "pools": 0.0025113377982307716,
+      "layers": 0.0016458930277722214,
+      "glass": 0.0016836130994765165,
+      "interlaced": 8.097370102976456e-05
+    },
+    "dot": 8.377305494824136e-17,
+    "prediction": {
+      "wall": 5.2807494999989045e-06,
+      "cpu": 5.217999999999723e-06
+    },
+    "lower": null,
+    "elapsed": 25.491507541999965
+  },
+  {
+    "id": "2_classical",
+    "d": 2e-08,
+    "method": "classical",
+    "cap": 35,
+    "reads": 8,
+    "price": 0.00019539333333333338,
+    "upper": 0.002240148211056172,
+    "lower_rule": 0.0022401481840840674,
+    "max_shift": 5.545177444479562,
+    "min_shift": 0.6931471805599453,
+    "checked": true,
+    "same": true,
+    "first": {
+      "wall": 0.22799079099999986,
+      "cpu": 0.06114700000000006
+    },
+    "first_cert": {
+      "wall": 0.006645832999999879,
+      "cpu": 0.006424999999999903
+    },
+    "imports": {
+      "stage": "imports",
+      "wall": 1.29277375,
+      "cpu": 0.773218,
+      "rss": 38666240
+    },
+    "memory": {
+      "stage": "memory",
+      "python_peak": 25464,
+      "rss": 39845888
+    },
+    "counts": {
+      "screened": 7,
+      "screen": [
+        0.1799668856184996,
+        0.033373259465423515,
+        0.006869609857459405,
+        0.002240148211056172,
+        0.004104847283080464,
+        0.06796308781170551,
+        1.3231836934599732
+      ]
+    },
+    "rss": 65306624,
+    "setup": {
+      "design": {
+        "cpu": 0.06011499999999992,
+        "wall": 0.10712454199999999
+      },
+      "check": {
+        "cpu": 0.00592500000000018,
+        "wall": 0.006164209000000032
+      }
+    },
+    "errors": {
+      "pools": 0.00013557373066697516,
+      "layers": 0.0006530670592865572,
+      "glass": 5.865002888629901e-05,
+      "interlaced": 0.00022005392469307553
+    },
+    "dot": 2.7526430928063976e-13,
+    "prediction": {
+      "wall": 5.318436999999676e-06,
+      "cpu": 4.960999999999771e-06
+    },
+    "lower": null,
+    "elapsed": 13.265886834000014
+  }
+]
