@@ -1,0 +1,66 @@
+\section{Variable-Precision Bit Complexity: Proof of Theorem~\ref{thm:vp}}
+\label{sec:vp}
+
+When the hard precision ceiling $\delta$ is lifted and each query $(s_j, b_j)$
+pays cost $b_j \ge 1$ for accuracy $e^{-b_j}$, increasing precision near the
+central shifts overcomes the cost of omitting long tails.
+Indeed, even raising a \emph{common} precision to order $L$ already reduces
+the total cost from $O(L^2\log L)$ to $O(L^2)$; non-uniform precision
+allocation sharpens the exact leading constant to $1/(2\log 2)$.
+Full derivations appear in \texttt{work/replication/variable\_precision.md};
+we summarize the three core steps using unified notation $T_B = \sqrt{B}$.
+
+\subsection{Distinguished Potential and Energy Identity}
+
+Set $r = 1/(4\theta)$ with $\theta = \sqrt{\log\sqrt{2}}$, write
+$s = T_B w^2$ ($\RePart w > 0$), and map $z = 2\log(w/\sqrt{r})$,
+$x = 2\log(u/\sqrt{r})$ so that
+$D(w,u) = \log|(w+u)/(w-u)| = K(z-x)$.
+For the Poisson density $p(x) = (2\pi\cosh x)^{-1}$ and $m = i\pi/2$,
+\begin{equation}
+  \label{eq:energy_identity}
+  U(z) := \int_\R K(z-v)p(v)\,dv
+        = \log\left|\frac{e^{z/2} + e^{i\pi/4}}{e^{z/2} - e^{-i\pi/4}}\right|,
+  \qquad
+  \mathcal{E}(p\,dx) = U(m) = \log\sqrt{2} = \theta^2.
+\end{equation}
+Because every truncated cosine expansion $K_M$ of $K$ is positive
+semidefinite, Cauchy--Schwarz implies that for any finite log-site set
+satisfying $\sum_{i \ne j} K(x_i - x_j) \le T_B^2$,
+\[
+  T_B^{-1} \sum_j K(d + m - x_j) \le \theta + o(1)
+  \qquad \text{uniformly in } d \in \R.
+\]
+
+\subsection{Achievable Fixed Design via Blaschke Interpolation}
+
+Restrict the ideal density $p(x)\,dx/\theta$ to $[-R, R]$, take
+$n = \lfloor T_B \nu_R(\R) \rfloor$ midpoint quantiles $x_j$ with
+$u_j = \sqrt{r}\,e^{x_j/2}$, and set
+\[
+  s_j = T_B u_j^2, \qquad
+  b_j = 1 + \left\lceil \sum_{k \ne j} K(x_j - x_k) \right\rceil.
+\]
+The total bit cost satisfies $T_B^{-2}\sum_j b_j \to \mathcal{E}(\nu_R) \le 1$.
+Interpolating $H_\mu(T_B w^2)$ on the parabolic Bromwich contour
+$\RePart w = \sqrt{r/2}$ via shifted Blaschke products
+$B_*(w) = \prod_{k=1}^n (w-u_k)/(w+u_k-2\tau)$ ($\tau = T_B^{-2}$) yields
+uniform error $O_R(T_B^2)\exp(-(\theta - 2\eta)T_B)$ using the strict
+concavity inequality
+$2\theta(\RePart w^2 - U(z)/\theta) = -d(d-1) - \log(1+d^{-2}) \le -2\theta^2$.
+
+\subsection{Converse: Saddle Separation and Adaptive Randomization}
+
+Given any finite transcript $\{(s_j, b_j)\}$ of total cost at most
+$B = T_B^2$, select a subset $S$ maximizing
+$\sum_{j\in S} b_j - \sum_{\{i,j\}\subset S} K(x_i - x_j)$.
+Adding two small auxiliary groups of $\lceil \varepsilon T_B \rceil$ zeros
+isolates a unique smooth saddle $w_* = a_* + i y_*$ uniformly bounded away
+from the real axis, with $\RePart P''(w_*) \ge c_\varepsilon > 0$.
+Realizing the signed measure via a keyhole contour on the slit plane yields
+a witness $\sigma$ satisfying $|H_\sigma(s_j)| \le e^{-b_j}/2$ and
+$f_\sigma \ge c_\eta T_B^{-1/2} e^{-(\theta+\eta)T_B}$.
+Transferring to adaptive randomized algorithms via a fixed $J = O(B^2)$
+Chebyshev spectral prior and conditional Gaussian variance bounds establishes
+$\liminf_{B\to\infty} (-\log E(B))/\sqrt{B} \le \theta$, completing the
+proof of Theorem~\ref{thm:vp}.

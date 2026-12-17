@@ -1,0 +1,128 @@
+\section{Certified Finite-Noise Rules and Numerical Verification}
+\label{sec:numerics}
+
+All frozen verification hashes in \texttt{work/replication/mass\_test/}
+remain untouched (\texttt{python3 verify\_results.py} passes identically).
+Extended multi-decade and bit-budget benchmarks are archived in
+\texttt{paper1\_experiments/benchmark.py} and \texttt{results.json} under
+single-threaded BLAS (\texttt{OPENBLAS\_NUM\_THREADS=1}), with all sup-norm
+biases verified to $65$-digit precision (\texttt{mpmath}) and all-frequency
+cosine-product lower bounds certified to $80$-digit precision.
+
+\subsection{Frozen Arb Interval-Certified Held-Out Comparison}
+
+Table~\ref{tab:frozen} summarizes the three frozen held-out tolerances from
+\texttt{outputs/Renewal/mass-results.md}, where \texttt{mass\_cert/cert.py}
+(\texttt{python-flint}/Arb) rigorously encloses the supremum residual on
+$[0,\infty]$ to $10^{-10}$ absolute width.
+Both the cosine-product design (\texttt{mass\_rule/design.py}) and the
+independent exchange-Newton design (\texttt{mass\_compare/rule.py}) lie
+within $0.25\%$ of the all-frequency lower bound.
+
+\begin{table}[t]
+\centering
+\caption{Frozen interval-certified comparison at held-out tolerances
+(\texttt{verify\_results.py}).}
+\label{tab:frozen}
+\begin{tabular}{rrrrrr}
+\toprule
+$\delta$ & Reads & All-Freq LB & Product Upper & Independent Upper & Ind.\ Excess \\
+\midrule
+$7.5\times 10^{-4}$ & 9  & $0.0096135015$ & $0.0096375262$ & $0.0096351245$ & $0.2249\%$ \\
+$3.0\times 10^{-6}$ & 22 & $0.0004684765$ & $0.0004684938$ & $0.0004684888$ & $0.0026\%$ \\
+$2.0\times 10^{-8}$ & 35 & $0.0000326935$ & $0.0000326987$ & $0.0000326945$ & $0.0028\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Seven-Decade Scaling Verification ($\delta = 10^{-3}$ to $10^{-10}$)}
+
+Pushing two full orders of magnitude beyond the frozen suite
+(Table~\ref{tab:exp1}, Figure~\ref{fig:exp1}), the extended exchange-Newton
+rule stays within $0.23\%$ of the $80$-digit all-frequency lower bound across
+all ten noise levels down to $\delta = 10^{-10}$ ($m = 48$).
+The normalized risk $E(\delta)/\sqrt{\delta/L}$ increases monotonically from
+$0.9421$ to $0.9806$, empirically confirming the sharp constant $1$ in
+Theorem~\ref{thm:fixed}(a).
+Classical Gaver--Stehfest degrades from $6.2\times$ worse at $10^{-3}$ to
+$256.1\times$ worse at $10^{-10}$, while an optimal-weight LP on a uniform
+log-grid loses $7\%$--$17\%$ throughout.
+At $\delta = 10^{-10}$, $\|w\|_1 = 1.06\times 10^4$, so the worst-case
+binary64 dot-product roundoff ($\sim 5.8\times 10^{-11}$) remains four
+orders of magnitude below the minimax risk $2.04\times 10^{-6}$.
+
+\begin{table}[t]
+\centering
+\caption{Seven-decade fixed-precision minimax scaling ($65$-digit certified).}
+\label{tab:exp1}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$\delta$ & $m$ & All-Freq LB & Independent & Excess & $E/\sqrt{\delta/L}$ & Unif.\ Grid & Gaver--Stehfest \\
+\midrule
+$1.0\times 10^{-3}$  & 8  & $1.1313\times 10^{-2}$ & $1.1335\times 10^{-2}$ & $+0.1934\%$ & $0.9421$ & $1.07\times$ & $6.2\times$ \\
+$7.5\times 10^{-4}$  & 9  & $9.6135\times 10^{-3}$ & $9.6351\times 10^{-3}$ & $+0.2249\%$ & $0.9437$ & $1.17\times$ & $6.3\times$ \\
+$1.0\times 10^{-4}$  & 13 & $3.1421\times 10^{-3}$ & $3.1428\times 10^{-3}$ & $+0.0226\%$ & $0.9538$ & $1.17\times$ & $11.8\times$ \\
+$1.0\times 10^{-5}$  & 19 & $8.9607\times 10^{-4}$ & $8.9609\times 10^{-4}$ & $+0.0016\%$ & $0.9615$ & $1.14\times$ & $14.0\times$ \\
+$3.0\times 10^{-6}$  & 22 & $4.6849\times 10^{-4}$ & $4.6849\times 10^{-4}$ & $+0.0005\%$ & $0.9646$ & $1.13\times$ & $18.3\times$ \\
+$1.0\times 10^{-6}$  & 26 & $2.6015\times 10^{-4}$ & $2.6015\times 10^{-4}$ & $+0.0004\%$ & $0.9670$ & $1.12\times$ & $28.5\times$ \\
+$1.0\times 10^{-7}$  & 32 & $7.6485\times 10^{-5}$ & $7.6488\times 10^{-5}$ & $+0.0037\%$ & $0.9711$ & $1.15\times$ & $39.5\times$ \\
+$2.0\times 10^{-8}$  & 35 & $3.2694\times 10^{-5}$ & $3.2695\times 10^{-5}$ & $+0.0020\%$ & $0.9734$ & $1.09\times$ & $68.5\times$ \\
+$1.0\times 10^{-9}$  & 43 & $6.7848\times 10^{-6}$ & $6.7858\times 10^{-6}$ & $+0.0148\%$ & $0.9769$ & $1.17\times$ & $105.4\times$ \\
+$1.0\times 10^{-10}$ & 48 & $2.0398\times 10^{-6}$ & $2.0435\times 10^{-6}$ & $+0.1797\%$ & $0.9806$ & $1.16\times$ & $256.1\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../paper1_experiments/fig1_fixed_precision_scaling.png}
+  \caption{Fixed-precision scaling across seven decades of $\delta$:
+  (a) worst-case error vs.\ baselines; (b) convergence of
+  $E(\delta)/\sqrt{\delta/L}$ to the sharp constant $1$.}
+  \label{fig:exp1}
+\end{figure}
+
+\subsection{Three-Regime Bit-Budget Verification}
+
+To test Theorem~\ref{thm:vp} without handicapping uniform precision, we sweep
+total bit budgets $B \in \{60, 100, 150, 220, 320, 450, 600\}$ across three
+regimes (Table~\ref{tab:exp2}, Figure~\ref{fig:exp2}):
+(i) ceiling-limited fixed precision ($B = mL \sim \frac{2}{\pi^2}L^2\log L$
+from Table~\ref{tab:exp1}),
+(ii) uncapped uniform precision (sweeping $m$ freely with exact tolerance
+$e^{-B/m}$), and
+(iii) alternating variable-precision minimax (exact KKT water-filling
+$b_j = \max(1, \log(|w_j|/\nu))$ coupled with weighted-$\ell_1$ LP).
+At $B \approx 600$, lifting the precision ceiling slashes worst-case error by
+$22.5\times$ (from $3.27\times 10^{-5}$ at $B=620$ to $1.45\times 10^{-6}$),
+and non-uniform $\operatorname{sech}$-shaped allocation further improves
+every budget ($1.01\times$--$1.11\times$) while tracking the theoretical
+slope $e^{-\theta\sqrt{B}}$.
+
+\begin{table}[t]
+\centering
+\caption{Fair bit-budget comparison: uncapped uniform vs.\ variable precision ($60$-digit certified).}
+\label{tab:exp2}
+\begin{tabular}{rrrrrrr}
+\toprule
+$B$ & Fair Uniform ($m, b$) & Uniform Risk & VP ($m, [b_{\min},b_{\max}]$) & VP Risk & Gain & $-\log E_{\mathrm{VP}}/\sqrt{B}$ \\
+\midrule
+60  & $5,\ 12.00$  & $2.1747\times 10^{-3}$ & $5,\ [10.9, 12.9]$  & $2.1144\times 10^{-3}$ & $1.03\times$ & $0.7951$ \\
+100 & $7,\ 14.29$  & $6.3630\times 10^{-4}$ & $7,\ [12.6, 15.5]$  & $6.1190\times 10^{-4}$ & $1.04\times$ & $0.7399$ \\
+150 & $9,\ 16.67$  & $2.2145\times 10^{-4}$ & $9,\ [14.1, 18.3]$  & $2.1220\times 10^{-4}$ & $1.04\times$ & $0.6906$ \\
+220 & $12,\ 18.33$ & $4.9207\times 10^{-5}$ & $12,\ [15.3, 20.2]$ & $4.4525\times 10^{-5}$ & $1.11\times$ & $0.6755$ \\
+320 & $14,\ 22.86$ & $1.1997\times 10^{-5}$ & $14,\ [16.2, 25.4]$ & $1.1602\times 10^{-5}$ & $1.03\times$ & $0.6353$ \\
+450 & $17,\ 26.47$ & $3.1358\times 10^{-6}$ & $17,\ [20.7, 29.7]$ & $3.1082\times 10^{-6}$ & $1.01\times$ & $0.5978$ \\
+600 & $22,\ 27.27$ & $1.4522\times 10^{-6}$ & $22,\ [18.4, 29.4]$ & $1.4286\times 10^{-6}$ & $1.02\times$ & $0.5495$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../paper1_experiments/fig2_variable_precision_bits.png}
+  \caption{Bit-budget verification of Theorem~\ref{thm:vp}:
+  (a) ceiling-limited vs.\ uncapped uniform vs.\ variable-precision scaling;
+  (b) $\operatorname{sech}$-shaped precision concentration at $B=600$.}
+  \label{fig:exp2}
+\end{figure}

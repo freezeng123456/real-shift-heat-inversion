@@ -1,0 +1,87 @@
+\section{Introduction}
+\label{sec:intro}
+
+Inverting the Laplace transform from noisy observations restricted to the
+positive real axis is a canonical severely ill-posed inverse problem
+\cite{AirapetyanRamm2000,EpsteinSchotland2008}.
+While complex contour methods such as Talbot, parabolic, or hyperbolic
+deformations \cite{WeidemanTrefethen2007} achieve root-exponential or
+exponential convergence when the transform can be evaluated off the real
+axis, many physical measurements and real-arithmetic linear solvers expose
+only real positive shifted resolvents
+\[
+  H_\mu(s) = \int_0^\infty \frac{s}{s+\lambda}\,d\mu(\lambda), \qquad s > 0.
+\]
+For a self-adjoint nonnegative operator $A$ and a unit source $u$, the
+collocated response $\langle u, s(sI+A)^{-1}u \rangle$ takes precisely this
+form with $\mu$ the spectral measure of $A$ weighted by $u$.
+Rather than reconstructing the full spectral density $\mu$—which incurs
+logarithmic stability loss—we study the goal-oriented recovery of the heat
+response
+\[
+  f_\mu(T) = \int_0^\infty e^{-T\lambda}\,d\mu(\lambda)
+\]
+at a prescribed time $T > 0$ from noisy real readings $Y(s) = H_\mu(s) + e(s)$.
+
+\subsection{Contributions}
+
+This paper establishes a complete, sharp information-based complexity theory
+for real-shift heat inversion over nonnegative measures of bounded total
+mass, accompanied by certified finite-$\delta$ algorithms and an explicit
+structural boundary theorem:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Sharp fixed-precision minimax error and query count (Theorem~\ref{thm:fixed}).}
+    Under deterministic per-reading error $|e(s)| \le \delta$ with
+    $L = \log(1/\delta)$, the minimax worst-case error—even with the entire
+    positive real axis observed—is $(1+o(1))\sqrt{\delta/L}$.
+    Attaining this limit (or any constant multiple of it) requires and
+    suffices $(2/\pi^2 + o(1)) L\log L$ positive real queries, even for
+    adaptive randomized algorithms acting on a fixed noisy record.
+  \item \textbf{Sharp variable-precision bit complexity (Theorem~\ref{thm:vp}).}
+    Removing the hard precision ceiling and charging cost $b \ge 1$ per query
+    $(s,b)$ for error $|e(s,b)| \le e^{-b}$ changes the asymptotic scaling
+    from $O(L^2\log L)$ to exact bit cost $(1/(2\log 2)+o(1))L^2$, with
+    minimax log-error exponent $-\log E(B)/\sqrt{B} \to \theta = \sqrt{\log\sqrt{2}}$.
+  \item \textbf{Certified finite-$\delta$ rules and seven-decade verification (Section~\ref{sec:numerics}).}
+    At any fixed shift set, affine minimax recovery has zero duality gap
+    (Theorem~\ref{thm:duality}).
+    Independent exchange-Newton and cosine-product designs match the
+    all-frequency lower bound within $0.25\%$ across seven decades
+    ($\delta \in [10^{-10}, 10^{-3}]$), verified by interval arithmetic and
+    $65$-digit arithmetic, while a fair bit-budget sweep confirms the
+    three-regime separation predicted by Theorem~\ref{thm:vp}.
+  \item \textbf{Structural boundary under spectral density priors (Theorem~\ref{thm:weyl}).}
+    Because the unrestricted lower-bound witnesses populate arbitrarily many
+    rates across scales, imposing a 1D elliptic Weyl counting bound
+    $N_\mu(X) \le C(1+\sqrt{X})$ breaks both constants, attaining error
+    $\delta^{1-o(1)}$ with $m \asymp L/\log L$ shifts.
+\end{enumerate}
+
+\subsection{Relation to Prior and Contemporary Work}
+
+Real-axis Mellin inversion has a rich classical literature
+\cite{AirapetyanRamm2000,EpsteinSchotland2008}, and the strip inequality
+underlying our full-axis constant is closely related to the generalized
+three-lines lemma in Hardy-like spaces recently established by Carvalho
+Corso \cite{CarvalhoCorso2026}.
+On the algorithmic side, affine linear combinations of Laplace evaluations
+follow the Abate--Whitt paradigm \cite{AbateWhitt2006}; Deniskin and
+Poloni \cite{DeniskinPoloni2025} recently analyzed Abate--Whitt error via
+AAA rational approximation with complex poles and residues.
+Contemporary 2026 work has also renewed interest in real-axis noisy Laplace
+inversion for lattice QCD spectral reconstruction
+\cite{LatticeQCDRealLaplace2026} and in weighted Laplace spaces and
+stochastic Krylov methods for matrix-function trace estimation
+\cite{WeightedLaplace2026,StochasticKrylovTrace2026}.
+None of these works establish matching leading constants for joint minimax
+error, positive-real query count, and variable-precision bit cost under
+adversarial noise.
+
+\paragraph{Scope.}
+Our complexity model charges for returned scalar readings $Y(s)$ (or bit
+costs $b_j$).
+On low-dimensional uniform grids where fast transforms (DST-I) or
+matrix-free Lanczos apply with modest spectral radius, solving shifted
+linear systems is unnecessary; the practical operator regime matching our
+oracle model is stiff high-contrast SPD systems and noisy scalar trace or
+quadratic-form estimation, which we leave to companion algorithmic work.

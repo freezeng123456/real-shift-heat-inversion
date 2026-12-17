@@ -1,0 +1,113 @@
+\section{Fixed-Precision Complexity: Proofs of Theorems~\ref{thm:fixed} and~\ref{thm:duality}}
+\label{sec:fixed}
+
+\subsection{Zero-Gap Affine Minimax Duality (Theorem~\ref{thm:duality})}
+
+Compactify $[0,\infty]$ via $q = x/(1+x) \in [0,1]$, so that $e^{-x}$ and
+$K_i(x) = s_i/(s_i+x)$ extend continuously to $[0,1]$ with values $0$ at
+$q = 1$.
+For any affine estimator $\hat{f}(Y) = a + \sum_{i=1}^m w_i Y(s_i)$, the
+worst-case error over $\mu \in \Mclass$ and $|e(s_i)| \le \delta$ is
+\[
+  \sup_{\mu \in \Mclass}
+  \left| \int_0^\infty \left(e^{-x} - a - \sum_{i=1}^m w_i K_i(x)\right) d\mu(x) \right|
+  + \delta \sum_{i=1}^m |w_i|,
+\]
+which equals the objective in \eqref{eq:affine_minimax} because any missing
+mass $1 - \mu([0,\infty))$ may be placed at $\infty$.
+For $\delta > 0$, the objective is coercive in $(a, w)$, so an optimal affine
+rule exists.
+
+Dualizing the supremum norm on $C([0,1])$ over the weak-$*$ compact convex
+unit ball of signed Borel measures $\sigma$ with $\|\sigma\|_{\TV} \le 1$,
+Sion's minimax theorem gives zero duality gap:
+\[
+  E^*(s_1,\dots,s_m; \delta)
+  = \sup \left\{
+      \int_{[0,\infty]} e^{-x}\,d\sigma(x)
+      \;\middle|\;
+      \|\sigma\|_{\TV} \le 1,\; \int d\sigma = 0,\;
+      \left|\int K_i\,d\sigma\right| \le \delta\;\forall i
+    \right\}.
+\]
+Writing $\sigma = \sigma_+ - \sigma_-$ and padding $2\sigma_+, 2\sigma_-$
+equally to probability measures $\mu_1, \mu_2$ produces two admissible
+measures sharing the midpoint record $\frac{1}{2}(H_{\mu_1}(s_i) + H_{\mu_2}(s_i))$
+within $\delta$ at all queried sites while differing in target value by
+$2\int e^{-x}\,d\sigma(x)$.
+Thus no (possibly nonlinear) rule can beat $E^*(s_1,\dots,s_m; \delta)$.
+Finite-support approximation moves any atom at $\infty$ to a large finite
+point and applies Carath\'eodory's theorem to the finitely many linear
+constraints.
+
+\subsection{Full-Axis Accuracy Limit and Cosine-Product Witnesses}
+\label{subsec:accuracy}
+
+In log frequency $u = \log s$ and $v = \log \lambda$, differentiating
+$H_\mu(e^u)$ and $f_\mu(e^{-u})$ yields convolution kernels whose Fourier
+multipliers are $|\Gamma(1+i\xi)|^2$ and $\Gamma(1+i\xi)$, respectively
+(detailed proof in \texttt{work/replication/bounded\_inverse.md}).
+Because the data multiplier decays at twice the exponential rate of the
+target multiplier, a strip inequality on $|\ImPart z| < \pi/2$ combined with
+a real first-harmonic Fej\'er estimate yields the upper bound
+$(1+o(1))\sqrt{\delta/L}$.
+
+For finite-$\delta$ numerical lower certificates, the cosine-product
+construction (\texttt{work/replication/product\_audit.md}) picks positive
+rates $r_1^2 < \dots < r_n^2$ and defines
+\begin{equation}
+  \label{eq:cosine_product}
+  A(s) = \cos\!\left(2\sum_{j=1}^n \arctan\!\left(\frac{r_j}{\sqrt{s}}\right)\right)
+       = (-1)^n + \sum_{j=1}^n p_j \frac{s}{s + r_j^2},
+  \qquad p_j = 2 \prod_{i \ne j} \frac{r_j + r_i}{r_j - r_i}.
+\end{equation}
+Since $|A(s)| \le 1$ for all $s > 0$ analytically, normalizing the signed
+measure with alternating residues $p_j$ by $\max(\delta^{-1}, 2 + \sum_j |p_j|)$
+yields a rigorous all-frequency lower bound verifiable in arbitrary-precision
+arithmetic.
+
+\subsection{Sufficient Fixed Schedule (Theorem~\ref{thm:fixed}(b))}
+
+Set $t = L/\pi$, $\ell = \log L$, and $x = \log(s/t)$.
+For sufficiently small $\delta$, form the union of two fixed log-shift sets
+(\texttt{work/replication/sharp\_schedule.md}, audited in
+\texttt{sharp\_grid\_audit.md}):
+\begin{enumerate}[leftmargin=2em]
+  \item A uniform log grid of step $\pi / [(1 + \ell^{-1/2}) t]$ and
+    half-width $\ell + 4\log \ell + 10\pi \ell^{1/4}$, containing $0$,
+    comprising $(2/\pi^2 + o(1))L\log L$ sites.
+  \item On $[-\sqrt{\ell}, \sqrt{\ell}]$, $\lceil 2\sqrt{\ell} \rceil$
+    equal panels each carrying Chebyshev extrema of degree
+    $\lceil L\ell^{1/4} \rceil$, contributing $O(L\ell^{3/4}) = o(L\log L)$
+    sites.
+\end{enumerate}
+The central oversampling controls half-differences to $(1+o(1))\delta$ near
+the Bromwich saddle $iL/\pi$, while the coarse tail tolerates logarithmic
+loss away from the saddle, yielding error $(1+o(1))\sqrt{\delta/L}$.
+
+\subsection{Necessary Query Count: Deterministic and Randomized (Theorem~\ref{thm:fixed}(c))}
+
+Write $K(z) = -\log|\tanh(z/4)|$, whose integral over $\R$ is
+$8\sum_{j \ge 1,\; j\text{ odd}} j^{-2} = \pi^2$.
+For any finite shift design, selecting a subset $S$ maximizing reward
+$L|S|$ minus pairwise interaction $\sum_{\{i,j\}\subset S} K(x_i - x_j)$
+guarantees at most $1 + L/K(1)$ selected sites per unit log-interval
+(\texttt{work/replication/sharp\_count.md}).
+If a fixed-width panel away from the band edges has fewer than
+$(1-\varepsilon)L/\pi^2$ queries per unit log-length, the resulting
+potential deficit propagates via the strip Poisson kernel
+$p(v) = (2\pi\cosh v)^{-1}$ to the saddle $m = i\pi/2$, inflating the
+indistinguishable signed witness target gap by an exponential factor
+$e^{cG}$ ($G = Le^{-|D|} \gg \log L$).
+Summing over both sides of length $\sim \log L$ forces
+$(2/\pi^2 - o(1))L\log L$ queries.
+
+To extend this lower bound to adaptive randomized algorithms on a fixed
+record (\texttt{work/replication/random\_sharp.md}, independently audited in
+\texttt{sharp\_lower\_audit.md} and \texttt{fresh\_scalar\_critique.md}), we
+fix a common discrete spectral support of size $J = O(L^2)$ \emph{before}
+drawing the algorithm's seed $\omega$, place a clipped Gaussian prior on the
+simplex weights and on rounded log-shift bins, and certify that for every
+realized transcript with a sparse panel, the conditional posterior variance
+of the target $v^\top a$ is bounded below via the deterministic witness
+without ever selecting the prior after observing $\omega$.

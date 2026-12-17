@@ -1,0 +1,126 @@
+\section{Problem Formulation and Main Theorems}
+\label{sec:problem}
+
+Let $\Mclass$ denote the convex set of nonnegative finite Borel measures
+$\mu$ on $[0,\infty)$ satisfying $\mu([0,\infty)) \le 1$.
+For any $T > 0$ and $\mu \in \Mclass$, the target functional is
+\[
+  f_\mu(T) = \int_0^\infty e^{-T\lambda}\,d\mu(\lambda),
+\]
+and the exact normalized real Laplace profile is
+\[
+  H_\mu(s) = \int_0^\infty \frac{s}{s+\lambda}\,d\mu(\lambda), \qquad s > 0.
+\]
+By rescaling $\lambda \mapsto T\lambda$ and $s \mapsto s/T$, all minimax
+errors and query counts are invariant in $T$; without loss of generality we
+set $T = 1$ and write $f_\mu = f_\mu(1)$.
+Restricting to probability measures ($\mu([0,\infty)) = 1$) yields the
+exact same asymptotic constants; for mass bound $M > 0$, replace $\delta$ by
+$\delta/M$ and multiply errors by $M$.
+
+\begin{assumption}[Fixed Borel Record and Measurable Rules]
+\label{assump:borel}
+In the fixed-precision model ($\delta > 0$), an adversary selects
+$\mu \in \Mclass$ and a Borel measurable error record
+$e : (0,\infty) \to [-\delta,\delta]$ \emph{before} any randomized algorithm
+draws its random seed $\omega$.
+Querying $s > 0$ returns $Y(s) = H_\mu(s) + e(s)$ (repeated queries at the
+same $s$ return the identical value).
+Decision rules and stopping times are assumed measurable so that expected
+absolute error $\E_\omega| \hat{f} - f_\mu |$ and expected query count
+$\E_\omega[N]$ are well-defined.
+(Equivalently, one may use outer risk; our lower-bound constructions use
+piecewise-constant Borel records and our upper-bound schedules are
+deterministic and finite.)
+\end{assumption}
+
+\begin{theorem}[Fixed-Precision Minimax Error and Query Count]
+\label{thm:fixed}
+Let $L = \log(1/\delta)$ and $S_0(\delta) = \sqrt{\delta/L}$.
+As $\delta \downarrow 0$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Full-axis information limit:} Even with access to the entire
+    noisy record $\{Y(s) : s > 0\}$, the minimax worst-case expected absolute
+    error over $\Mclass$ satisfies
+    \[
+      E_{\mathrm{full}}(\delta) = (1 + o(1))\sqrt{\frac{\delta}{L}}.
+    \]
+  \item \textbf{Sufficient fixed schedule:} There exists an explicit
+    deterministic finite shift set $\{s_1,\dots,s_m\} \subset (0,\infty)$ of
+    cardinality $m = (2/\pi^2 + o(1))L\log L$ and an affine estimator
+    $a + \sum_{i=1}^m w_i Y(s_i)$ achieving worst-case absolute error
+    $(1+o(1))S_0(\delta)$.
+  \item \textbf{Necessary query count (deterministic and randomized):}
+    For any fixed constant $C > 0$, any (possibly adaptive and randomized)
+    algorithm whose worst-case expected absolute error is at most
+    $C S_0(\delta)$ must incur worst-case expected query count at least
+    \[
+      \left(\frac{2}{\pi^2} - o(1)\right) L\log L.
+    \]
+    The lower bound holds already on finite atomic probability measures.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Zero-Gap Affine Minimax Optimality at Fixed Shifts]
+\label{thm:duality}
+Fix distinct positive shifts $s_1,\dots,s_m > 0$ and set
+$K_i(x) = s_i/(s_i + x)$.
+Among \emph{all} (possibly nonlinear) estimators of $f_\mu$ from
+$(Y(s_1),\dots,Y(s_m))$ under $|e(s_i)| \le \delta$, the minimax worst-case
+absolute error over $\Mclass$ equals the value of the convex semi-infinite
+program
+\begin{equation}
+  \label{eq:affine_minimax}
+  E^*(s_1,\dots,s_m; \delta)
+  = \inf_{a \in \R,\; w \in \R^m}
+    \left\{
+      \sup_{0 \le x \le \infty}
+      \left| e^{-x} - a - \sum_{i=1}^m w_i K_i(x) \right|
+      + \delta \sum_{i=1}^m |w_i|
+    \right\},
+\end{equation}
+where $e^{-\infty} = 0$ and $K_i(\infty) = 0$.
+The infimum is attained for every $\delta > 0$, and the resulting affine rule
+$a^* + \sum_{i=1}^m w_i^* Y(s_i)$ is globally minimax optimal.
+\end{theorem}
+
+Next, we remove the fixed precision ceiling $\delta$ and charge for accuracy
+directly.
+Querying $(s, b)$ with $s > 0$ and $b \ge 1$ incurs cost $b$ and returns a
+fixed record $Y(s,b)$ satisfying $|Y(s,b) - H_\mu(s)| \le e^{-b}$.
+
+\begin{theorem}[Variable-Precision Bit Complexity]
+\label{thm:vp}
+Let $E(B)$ denote the minimax worst-case expected absolute error over
+probability measures on $[0,\infty)$ under a worst-case expected total cost
+bound $B = \E[\sum_j b_j]$, with the input and admissible record fixed before
+randomization. Then
+\begin{equation}
+  \label{eq:vp_exponent}
+  \lim_{B \to \infty} \frac{-\log E(B)}{\sqrt{B}}
+  = \theta, \qquad \theta = \sqrt{\log\sqrt{2}} \approx 0.588705.
+\end{equation}
+Equivalently, achieving error $C\sqrt{e^{-L}/L}$ for any fixed $C > 0$
+requires and suffices total cost
+\[
+  B(L) = \left(\frac{1}{2\log 2} + o(1)\right) L^2.
+\]
+The same limit holds for deterministic algorithms, hard budgets, and integer
+precisions, and is achieved by fixed sites and a linear estimator.
+\end{theorem}
+
+Finally, we record the structural boundary when $\mu$ obeys a 1D elliptic
+spectral counting law.
+
+\begin{theorem}[Weyl-Count Structural Boundary]
+\label{thm:weyl}
+Suppose $\mu \in \Mclass$ is discrete and its distinct support points satisfy
+$N_\mu(X) = \#\{\lambda \in \supp(\mu) : \lambda \le X\} \le C(1+\sqrt{X})$
+for all $X \ge 0$, with $C > 0$ fixed.
+Using $m \asymp L/\log L$ equally spaced shifts in $[L, 2L]$, the worst-case
+error of the feasible-target midpoint satisfies
+$E_m \le \delta + \exp(O(m))[\delta + (L/m^2)^m]$.
+In particular, $m = \lceil L / (\log L - 2\log\log L) \rceil$ achieves error
+$\delta^{1-o(1)}$, and $m = \lceil (L/2)/(\log L - 3\log\log L) \rceil$
+already yields $o(\sqrt{\delta/L})$.
+\end{theorem}

@@ -1,0 +1,52 @@
+\section{Structural Boundary Under Spectral Density Priors and Open Directions}
+\label{sec:boundary}
+
+The sharp lower bounds in Theorems~\ref{thm:fixed} and~\ref{thm:vp} rely on
+adversarial measures that populate arbitrarily many distinct rates near the
+inversion scale.
+In fixed-domain elliptic PDEs with uniform ellipticity bounds
+$a_e \in [a_-, a_+]$, however, the low-frequency spectrum is sparse: for a 1D
+Dirichlet or Neumann path on $[0,1]$, Weyl's law gives
+$N_\mu(X) = \#\{\lambda \in \supp(\mu) : \lambda \le X\} \le C(1+\sqrt{X})$
+uniformly in the mesh size.
+
+\subsection{Proof Sketch of Theorem~\ref{thm:weyl}}
+
+Let $\sigma = \frac{1}{2}(\mu_1 - \mu_2)$ be half the difference of any two
+feasible measures matching all $m \asymp L/\log L$ equally spaced shifts in
+$[L, 2L]$ to accuracy $\delta$, and set $R = m^2$
+(\texttt{work/replication/path\_scalar\_count.md}).
+Multiplying $h(z) = H_\sigma(z)$ by the auxiliary Blaschke-type polynomial
+$p(z) = \prod_{x \in B} (z+x)/(R+x)$ over the truncated union of supports
+$B \subset [0, R]$ yields an analytic function $H(z) = p(z)h(z)$ bounded by
+$1$ on $|z| \le R/2$ and by $\delta$ at the $m$ shifts.
+Degree-$(m-1)$ Lagrange interpolation on $|z| \le 2L$ gives
+$|H(z)| \le (8e)^{m-1}\delta + 2(16L/R)^m$.
+Choosing a radius $r \in [L, 2L]$ at distance at least $1$ from $B \cap [0,4L]$
+and applying the counting bound $N_B(X) \le 2C(1+\sqrt{X})$ controls
+$\sup_\Gamma |1/p| \le e^{O(m)}$ on the circle $\Gamma$ of diameter $[-r, 1]$.
+Residue calculus on $e^z h(z)/z$ then bounds the feasible target half-gap by
+$\delta + \exp(O(m))[\delta + (L/m^2)^m]$, proving Theorem~\ref{thm:weyl}.
+For constant-coefficient variations on a 1D path, a matching mesh-uniform
+lower scale $\Omega(\delta)$ holds, leaving the sub-power factor open.
+
+\subsection{Open Problems for Companion Work}
+
+Two concrete research directions emerge directly from this study:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Shift-dependent inexact-solve complexity for stiff SPD operators.}
+    In iterative PDE solvers (PCG/AMG), solving $(s_j I + A)x = u$ to
+    residual tolerance $\epsilon_j = e^{-b_j}$ costs $O(c(s_j)b_j)$ work
+    units, where $c(s_j)$ decreases sharply at larger shifts.
+    Extending Theorem~\ref{thm:vp} to shift-dependent costs
+    $\sum_j c(s_j)b_j \le B$ yields an inexact-solve-aware real-shift
+    framework suited to 3D high-contrast SPD diffusion and noisy matrix
+    heat-kernel trace estimation $\operatorname{tr}(e^{-TA})$.
+  \item \textbf{Higher-dimensional Weyl phase transitions and stochastic noise.}
+    Determining the critical dimension $d_c$ at which $d$-dimensional Weyl
+    counts $N_\mu(X) \le C(1 + X^{d/2})$ revert from $\delta^{1-o(1)}$ to
+    the unrestricted $\sqrt{\delta/L}$ rate—as well as extending
+    Theorem~\ref{thm:vp} from deterministic precision $e^{-b_j}$ to
+    independent Monte Carlo noise $O(1/\sqrt{N_j})$ under total sample budget
+    $\sum_j N_j \le B$—remains open.
+\end{enumerate}

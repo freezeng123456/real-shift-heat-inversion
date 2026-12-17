@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\Mclass}{\mathcal{M}_1([0,\infty))}
+
+\title{Sharp Information-Based Complexity of Real-Shift Heat Inversion:\\
+Fixed-Precision Query Counts, Variable-Precision Bit Costs,\\
+and Certified Finite Rules}
+
+\author{Hang Zeng}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the sharp information-based complexity of estimating the heat
+response $f_\mu(T) = \int_0^\infty e^{-T\lambda}\,d\mu(\lambda)$ of an
+unknown nonnegative spectral measure $\mu$ of total mass at most one from
+noisy normalized Laplace readings
+$Y(s) = \int_0^\infty \frac{s}{s+\lambda}\,d\mu(\lambda) + e(s)$ at positive
+real shifts $s > 0$.
+Under a deterministic per-reading error ceiling $|e(s)| \le \delta$ with
+$L = \log(1/\delta)$, we show that the minimax worst-case error—even with
+access to the entire positive real axis—is asymptotic to
+$(1+o(1))\sqrt{\delta/L}$, and that attaining this limit (or any constant
+multiple of it) requires and suffices
+$(2/\pi^2 + o(1))L\log L$ positive real queries, for both deterministic and
+adaptive randomized algorithms operating on a fixed noisy record.
+When the hard precision ceiling is removed and each query $(s,b)$ pays cost
+$b \ge 1$ for accuracy $e^{-b}$, the sharp minimax log-error exponent becomes
+$-\log E(B)/\sqrt{B} \to \theta = \sqrt{\log\sqrt{2}}$, reducing the total
+bit cost to $(1/(2\log 2) + o(1))L^2$ by concentrating precision near the
+central frequency.
+Numerically, we verify two independent finite-$\delta$ affine minimax designs
+via rigorous interval arithmetic and $65$-digit certification across seven
+decades ($\delta \in [10^{-10}, 10^{-3}]$), staying within $0.25\%$ of the
+all-frequency cosine-product lower bound, and confirm the three-regime
+bit-budget separation between ceiling-limited, uncapped uniform, and
+variable-precision designs.
+Finally, we establish a structural boundary theorem showing that 1D elliptic
+Weyl spectral density $N_\mu(X) \le C(1+\sqrt{X})$ breaks the unrestricted
+barrier, achieving error $\delta^{1-o(1)}$ with $m \asymp L/\log L$ real
+shifts.
+\end{abstract}
+
+\input{sections/01_intro}
+\input{sections/02_problem_and_results}
+\input{sections/03_fixed_precision}
+\input{sections/04_variable_precision}
+\input{sections/05_numerical_experiments}
+\input{sections/06_structural_boundary}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
